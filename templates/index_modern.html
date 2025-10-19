@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoHealth - AI-Powered Echocardiogram Analysis</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home-modern.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-heart-pulse-fill text-primary"></i>
+                <span class="gradient-text">EchoHealth</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('dashboard') }}">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" 
+                           data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> {{ current_user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('logout') }}">Logout</a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary btn-sm ms-2" href="{{ url_for('signup') }}">
+                            Get Started
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-gradient"></div>
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="badge-new mb-3">
+                        <span class="badge bg-primary-gradient">
+                            <i class="bi bi-stars"></i> AI-Powered Analysis
+                        </span>
+                        <span class="badge bg-success ms-2">New</span>
+                    </div>
+                    <h1 class="display-3 fw-bold mb-4">
+                        Your Heart <span class="gradient-text">Deserves Care</span>
+                    </h1>
+                    <p class="lead text-muted mb-4">
+                        Advanced Echocardiogram Analysis & Clinical Insights
+                    </p>
+                    <p class="fs-5 mb-5">
+                        Get accurate cardiac health reports and personalized insights to maintain and improve your cardiovascular wellness.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="#analyzer" class="btn btn-primary btn-lg px-5 py-3 me-3 smooth-scroll">
+                            <i class="bi bi-play-circle"></i> Start Your Heart Journey
+                        </a>
+                        <a href="#features" class="btn btn-outline-primary btn-lg px-5 py-3 smooth-scroll">
+                            Learn More
+                        </a>
+                    </div>
+                    <div class="stats mt-5">
+                        <div class="row">
+                            <div class="col-4">
+                                <h3 class="fw-bold text-primary">98%</h3>
+                                <p class="text-muted small">Accuracy</p>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="fw-bold text-primary">1000+</h3>
+                                <p class="text-muted small">Reports</p>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="fw-bold text-primary">24/7</h3>
+                                <p class="text-muted small">Available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <div class="floating-card">
+                            <div class="card shadow-lg">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="icon-box bg-primary-gradient text-white me-3">
+                                            <i class="bi bi-heart-pulse"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">Ejection Fraction</h6>
+                                            <small class="text-muted">Real-time Analysis</small>
+                                        </div>
+                                    </div>
+                                    <h2 class="display-4 fw-bold text-primary mb-0">60%</h2>
+                                    <p class="text-success mb-0">
+                                        <i class="bi bi-check-circle-fill"></i> Normal Range
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Echo Health Matters -->
+    <section class="why-matters-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Why Heart Health Matters</h2>
+                <p class="lead text-muted">Understanding your cardiac health is essential for a long, healthy life</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card text-center h-100">
+                        <div class="number-badge">1</div>
+                        <div class="icon-box-large bg-primary-gradient mx-auto mb-4">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Early Detection</h4>
+                        <p class="text-muted">
+                            Identify potential cardiac disorders before they become serious issues. Early intervention saves lives.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center h-100">
+                        <div class="number-badge">2</div>
+                        <div class="icon-box-large bg-success-gradient mx-auto mb-4">
+                            <i class="bi bi-hospital"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Clinical Excellence</h4>
+                        <p class="text-muted">
+                            Essential for clinicians, cardiologists, and healthcare professionals who need accurate diagnostic support.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center h-100">
+                        <div class="number-badge">3</div>
+                        <div class="icon-box-large bg-info-gradient mx-auto mb-4">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Overall Wellness</h4>
+                        <p class="text-muted">
+                            Cardiac health is connected to physical and emotional well-being. Monitor and maintain your heart health.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analysis Dashboard Preview -->
+    <section class="dashboard-preview-section py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="section-label mb-3">
+                        <span class="badge bg-primary-gradient">
+                            <i class="bi bi-lightning-charge"></i> Instant Results
+                        </span>
+                    </div>
+                    <h2 class="display-5 fw-bold mb-4">
+                        Echocardiogram Analysis Dashboard
+                    </h2>
+                    <p class="lead mb-4">
+                        Get Reports Instantly
+                    </p>
+                    <p class="text-muted mb-4">
+                        Generate comprehensive cardiac reports and act immediately on your heart health findings.
+                    </p>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>AI-powered pattern recognition</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>Detailed measurement extraction</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>Clinical reference ranges</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>Export and share reports</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <div class="dashboard-mockup">
+                        <div class="card shadow-lg">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <h5 class="mb-0"><i class="bi bi-file-earmark-medical"></i> Report Summary</h5>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i class="bi bi-send"></i> Send
+                                    </button>
+                                </div>
+                                <div class="progress-item mb-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small fw-semibold">Ejection Fraction</span>
+                                        <span class="small text-success">Normal</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-success" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item mb-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small fw-semibold">Chamber Analysis</span>
+                                        <span class="small text-info">Processing</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-info progress-bar-striped progress-bar-animated" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small fw-semibold">Valve Assessment</span>
+                                        <span class="small text-success">Complete</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-success" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Analyzer Section -->
+    <section id="analyzer" class="analyzer-section py-5">
+        <div class="container">
+            <!-- Alert Container -->
+            <div id="alertContainer"></div>
+            
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Start Analyzing Now</h2>
+                <p class="lead text-muted">Upload your echocardiogram report and get instant insights</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-body p-4">
+                            <!-- Tab Navigation -->
+                            <ul class="nav nav-pills mb-4 justify-content-center" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="text-tab" data-bs-toggle="tab" 
+                                            data-bs-target="#text-input" type="button">
+                                        <i class="bi bi-keyboard"></i> Paste Text
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="file-tab" data-bs-toggle="tab" 
+                                            data-bs-target="#file-input" type="button">
+                                        <i class="bi bi-cloud-upload"></i> Upload File
+                                    </button>
+                                </li>
+                            </ul>
+
+                            <!-- Tab Content -->
+                            <div class="tab-content">
+                                <!-- Text Input -->
+                                <div class="tab-pane fade show active" id="text-input">
+                                    <form id="textForm">
+                                        <textarea class="form-control mb-3" id="reportText" rows="10" 
+                                                  placeholder="Paste your echocardiogram report here..."></textarea>
+                                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                                            <i class="bi bi-search"></i> Analyze Report
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- File Upload -->
+                                <div class="tab-pane fade" id="file-input">
+                                    <form id="fileForm">
+                                        <input class="form-control mb-3" type="file" id="fileUpload" 
+                                               accept=".txt,.pdf,.docx">
+                                        <small class="text-muted d-block mb-3">
+                                            Supported: TXT, PDF, DOCX (max 16MB)
+                                        </small>
+                                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                                            <i class="bi bi-upload"></i> Analyze File
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Sample Reports -->
+                            <div class="mt-4 text-center">
+                                <p class="small text-muted mb-2">Try Sample Reports:</p>
+                                <div class="btn-group" role="group">
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="loadSample(1)">Normal</button>
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="loadSample(2)">Reduced EF</button>
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="loadSample(3)">Valve Disease</button>
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="loadSample(4)">Dilated</button>
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="loadSample(5)">Multiple Issues</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="text-center py-5" style="display: none;">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3 text-muted">Analyzing your report...</p>
+    </div>
+
+    <!-- Results Section -->
+    <div id="resultsSection" style="display: none;" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold">Analysis Results</h2>
+                <p class="text-muted">Comprehensive cardiac measurements extracted from your report</p>
+            </div>
+            
+            <!-- Results will be dynamically inserted here -->
+            <div class="row g-4" id="resultsContainer"></div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="feature-box">
+                        <div class="icon-box-large bg-primary-gradient mb-4">
+                            <i class="bi bi-cpu"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">AI-Powered Analysis</h3>
+                        <p class="text-muted mb-4">
+                            Advanced algorithms analyze your echo patterns to detect potential issues and track cardiovascular health improvements over time.
+                        </p>
+                                                <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check2 text-primary"></i> Pattern recognition</li>
+                            <li class="mb-2"><i class="bi bi-check2 text-primary"></i> Measurement extraction</li>
+                            <li class="mb-2"><i class="bi bi-check2 text-primary"></i> Anomaly detection</li>
+                        </ul>
+                        <a href="/features#ai-analysis" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-right"></i> Try AI Demo
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="feature-box">
+                        <div class="icon-box-large bg-success-gradient mb-4">
+                            <i class="bi bi-file-earmark-medical"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Personalized Reports</h3>
+                        <p class="text-muted mb-4">
+                            Get tailored cardiac assessments based on your echo analysis results, clinical context, and health goals for optimal care.
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check2 text-success"></i> Detailed breakdowns</li>
+                            <li class="mb-2"><i class="bi bi-check2 text-success"></i> Clinical references</li>
+                            <li class="mb-2"><i class="bi bi-check2 text-success"></i> Export options</li>
+                        </ul>
+                        <a href="/features#reports" class="btn btn-outline-success">
+                            <i class="bi bi-arrow-right"></i> View Sample
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="feature-box">
+                        <div class="icon-box-large bg-info-gradient mb-4">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Progress Tracking</h3>
+                        <p class="text-muted mb-4">
+                            Monitor your cardiac health improvements over time with detailed progress reports and trend analysis for better outcomes.
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check2 text-info"></i> Historical data</li>
+                            <li class="mb-2"><i class="bi bi-check2 text-info"></i> Trend visualization</li>
+                            <li class="mb-2"><i class="bi bi-check2 text-info"></i> Comparison tools</li>
+                        </ul>
+                        <a href="/features#tracking" class="btn btn-outline-info">
+                            <i class="bi bi-arrow-right"></i> See Trends
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col text-center">
+                    <a href="/features" class="btn btn-primary btn-lg px-5">
+                        <i class="bi bi-grid-3x3-gap"></i> Explore All Features
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section py-5 bg-gradient-primary text-white">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold mb-3">Share Your Echo Journey</h2>
+            <p class="lead mb-4">
+                Help us improve by sharing your experience with EchoHealth
+            </p>
+            <a href="mailto:feedback@echohealth.com" class="btn btn-light btn-lg px-5">
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="feature-box">
+                        <div class="icon-box-large bg-success-gradient mb-4">
+                            <i class="bi bi-file-earmark-medical"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Personalized Reports</h3>
+                        <p class="text-muted mb-4">
+                            Get tailored cardiac assessments based on your echo analysis results, clinical context, and health goals for optimal care.
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check2 text-success"></i> Detailed breakdowns</li>
+                            <li class="mb-2"><i class="bi bi-check2 text-success"></i> Clinical references</li>
+                            <li class="mb-2"><i class="bi bi-check2 text-success"></i> Export options</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="feature-box">
+                        <div class="icon-box-large bg-info-gradient mb-4">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Progress Tracking</h3>
+                        <p class="text-muted mb-4">
+                            Monitor your cardiac health improvements over time with detailed progress reports and trend analysis for better outcomes.
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check2 text-info"></i> Historical data</li>
+                            <li class="mb-2"><i class="bi bi-check2 text-info"></i> Trend visualization</li>
+                            <li class="mb-2"><i class="bi bi-check2 text-info"></i> Comparison tools</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section py-5 bg-gradient-primary text-white">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold mb-3">Share Your Echo Journey</h2>
+            <p class="lead mb-4">
+                Help us improve by sharing your experience with EchoHealth
+            </p>
+            <a href="mailto:feedback@echohealth.com" class="btn btn-light btn-lg px-5">
+                <i class="bi bi-chat-heart"></i> Give Feedback
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-heart-pulse-fill text-primary"></i> EchoHealth
+                    </h5>
+                    <p class="text-muted">Empowering hearts through technology</p>
+                    <p class="text-muted">Your trusted cardiac health companion</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Terms of Service</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="fw-bold mb-3">Connect with us</h6>
+                    <div class="social-links">
+                        <a href="#" class="btn btn-outline-light btn-sm me-2 mb-2">
+                            <i class="bi bi-instagram"></i> Instagram
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm me-2 mb-2">
+                            <i class="bi bi-twitter"></i> Twitter
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm mb-2">
+                            <i class="bi bi-linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="text-muted small mb-2">
+                        <i class="bi bi-info-circle"></i> This tool is for educational purposes only. Always consult qualified healthcare professionals.
+                    </p>
+                    <p class="text-muted small mb-0">
+                        © 2025 EchoHealth. Built with <i class="bi bi-heart-fill text-danger"></i> for medical education.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    <!-- Smooth Scroll -->
+    <script>
+        document.querySelectorAll('.smooth-scroll').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

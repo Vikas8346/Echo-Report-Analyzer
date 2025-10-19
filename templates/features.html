@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - EchoHealth</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/features.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-heart-pulse-fill text-primary"></i>
+                <span class="gradient-text">EchoHealth</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/features">Features</a>
+                    </li>
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" 
+                           data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> {{ current_user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('logout') }}">Logout</a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary btn-sm ms-2" href="{{ url_for('signup') }}">
+                            Get Started
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Features Hero -->
+    <section class="features-hero">
+        <div class="hero-gradient"></div>
+        <div class="container">
+            <div class="text-center py-5">
+                <h1 class="display-4 fw-bold mb-3">Powerful Features for Cardiac Health</h1>
+                <p class="lead text-muted mb-4">
+                    Explore our advanced AI-powered tools designed to help you understand and monitor your heart health
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI-Powered Analysis -->
+    <section id="ai-analysis" class="feature-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="feature-icon-large mb-4">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <h2 class="display-6 fw-bold mb-3">AI-Powered Analysis</h2>
+                    <p class="lead mb-4">
+                        Advanced algorithms analyze your echo patterns to detect potential issues and track cardiovascular health improvements over time.
+                    </p>
+                    <ul class="feature-list mb-4">
+                        <li><i class="bi bi-check2-circle text-primary"></i> Pattern recognition</li>
+                        <li><i class="bi bi-check2-circle text-primary"></i> Measurement extraction</li>
+                        <li><i class="bi bi-check2-circle text-primary"></i> Anomaly detection</li>
+                    </ul>
+                    <button class="btn btn-primary btn-lg" onclick="showAIDemo()">
+                        <i class="bi bi-play-circle"></i> Try AI Analysis Demo
+                    </button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card">
+                            <div class="card-body p-4">
+                                <h5 class="card-title mb-3">
+                                    <i class="bi bi-brain text-primary"></i> AI Analysis Demo
+                                </h5>
+                                <div id="aiDemoContent">
+                                    <p class="text-muted">Click the button to see AI analysis in action</p>
+                                    <div class="text-center">
+                                        <i class="bi bi-robot" style="font-size: 5rem; color: #e5e7eb;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personalized Reports -->
+    <section id="reports" class="feature-section py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0">
+                    <div class="feature-icon-large mb-4">
+                        <i class="bi bi-file-earmark-medical"></i>
+                    </div>
+                    <h2 class="display-6 fw-bold mb-3">Personalized Reports</h2>
+                    <p class="lead mb-4">
+                        Get tailored cardiac assessments based on your echo analysis results, clinical context, and health goals for optimal care.
+                    </p>
+                    <ul class="feature-list mb-4">
+                        <li><i class="bi bi-check2-circle text-success"></i> Detailed breakdowns</li>
+                        <li><i class="bi bi-check2-circle text-success"></i> Clinical references</li>
+                        <li><i class="bi bi-check2-circle text-success"></i> Export options</li>
+                    </ul>
+                    <button class="btn btn-success btn-lg" onclick="generateSampleReport()">
+                        <i class="bi bi-file-earmark-text"></i> Generate Sample Report
+                    </button>
+                </div>
+                <div class="col-lg-6 order-lg-1">
+                    <div class="demo-card">
+                        <div class="card">
+                            <div class="card-body p-4">
+                                <h5 class="card-title mb-3">
+                                    <i class="bi bi-file-text text-success"></i> Sample Report
+                                </h5>
+                                <div id="reportContent">
+                                    <p class="text-muted">Generate a sample report to see what you'll receive</p>
+                                    <div class="text-center">
+                                        <i class="bi bi-file-earmark-medical" style="font-size: 5rem; color: #e5e7eb;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Tracking -->
+    <section id="tracking" class="feature-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="feature-icon-large mb-4">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h2 class="display-6 fw-bold mb-3">Progress Tracking</h2>
+                    <p class="lead mb-4">
+                        Monitor your cardiac health improvements over time with detailed progress reports and trend analysis for better outcomes.
+                    </p>
+                    <ul class="feature-list mb-4">
+                        <li><i class="bi bi-check2-circle text-info"></i> Historical data</li>
+                        <li><i class="bi bi-check2-circle text-info"></i> Trend visualization</li>
+                        <li><i class="bi bi-check2-circle text-info"></i> Comparison tools</li>
+                    </ul>
+                    <button class="btn btn-info btn-lg text-white" onclick="showProgressDemo()">
+                        <i class="bi bi-graph-up"></i> View Progress Demo
+                    </button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card">
+                            <div class="card-body p-4">
+                                <h5 class="card-title mb-3">
+                                    <i class="bi bi-bar-chart text-info"></i> Progress Trends
+                                </h5>
+                                <div id="progressContent">
+                                    <canvas id="progressChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section class="interactive-demo py-5 bg-gradient-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="display-5 fw-bold mb-3">Ready to Experience These Features?</h2>
+                    <p class="lead mb-4">
+                        Start analyzing your echo reports today with our advanced AI-powered platform
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="/" class="btn btn-light btn-lg px-5">
+                        <i class="bi bi-rocket-takeoff"></i> Get Started Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Comparison Table -->
+    <section class="comparison-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Feature Capabilities</h2>
+                <p class="lead text-muted">See what each feature can do for you</p>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover comparison-table">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Capability</th>
+                            <th class="text-center">AI Analysis</th>
+                            <th class="text-center">Personalized Reports</th>
+                            <th class="text-center">Progress Tracking</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ejection Fraction Detection</strong></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chamber Size Measurement</strong></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Valve Assessment</strong></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-dash-circle text-muted fs-4"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trend Analysis</strong></td>
+                            <td class="text-center"><i class="bi bi-dash-circle text-muted fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>PDF Export</strong></td>
+                            <td class="text-center"><i class="bi bi-dash-circle text-muted fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Anomaly Detection</strong></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-dash-circle text-muted fs-4"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Clinical References</strong></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                            <td class="text-center"><i class="bi bi-check-circle-fill text-success fs-4"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-heart-pulse-fill text-primary"></i> EchoHealth
+                    </h5>
+                    <p class="text-muted">Empowering hearts through technology</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/" class="text-muted text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="/features" class="text-muted text-decoration-none">Features</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="fw-bold mb-3">Connect with us</h6>
+                    <div class="social-links">
+                        <a href="#" class="btn btn-outline-light btn-sm me-2 mb-2">
+                            <i class="bi bi-instagram"></i> Instagram
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm me-2 mb-2">
+                            <i class="bi bi-twitter"></i> Twitter
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm mb-2">
+                            <i class="bi bi-linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center">
+                <p class="text-muted small mb-0">
+                    © 2025 EchoHealth. Built with <i class="bi bi-heart-fill text-danger"></i> for medical education.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/features.js') }}"></script>
+</body>
+</html>

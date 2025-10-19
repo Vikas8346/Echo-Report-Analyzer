@@ -1,0 +1,56 @@
+ECHOCARDIOGRAM REPORT
+Patient ID: 34567
+Date: October 17, 2025
+
+CLINICAL INDICATION:
+Heart murmur, evaluate valve disease
+
+FINDINGS:
+
+LEFT VENTRICLE:
+Left ventricle is normal in size.
+Systolic function is hyperdynamic.
+Ejection fraction estimated at 65%.
+LVIDd: 4.5 cm (normal)
+LVIDs: 2.8 cm (normal)
+No wall motion abnormalities.
+
+LEFT ATRIUM:
+Left atrium is severely dilated at 5.2 cm.
+
+RIGHT HEART:
+Right atrium is mildly dilated at 4.6 cm.
+Right ventricle is normal in size with good function.
+
+VALVES:
+Mitral valve shows severe regurgitation with posterior leaflet prolapse.
+Regurgitant jet occupies >50% of left atrial area.
+Aortic valve is trileaflet with trace regurgitation.
+Tricuspid valve shows moderate regurgitation.
+Pulmonary valve appears normal.
+
+PERICARDIUM:
+No pericardial effusion.
+
+PULMONARY ARTERY PRESSURE:
+Estimated PA systolic pressure: 55 mmHg (elevated)
+
+DOPPLER:
+Severe mitral regurgitation confirmed.
+Tricuspid regurgitation velocity suggests elevated right heart pressures.
+
+IMPRESSION:
+1. Severe mitral regurgitation secondary to posterior leaflet prolapse.
+2. Severe left atrial enlargement.
+3. Moderate tricuspid regurgitation.
+4. Elevated pulmonary artery pressure (55 mmHg).
+5. Preserved left ventricular systolic function with EF 65%.
+6. Right atrial enlargement.
+
+RECOMMENDATION:
+Cardiology consultation for evaluation of mitral valve repair/replacement.
+Clinical correlation with symptoms recommended.
+
+SUMMARY:
+Severe mitral valve disease with significant hemodynamic consequences.
+Surgical evaluation recommended.

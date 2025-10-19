@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Echo Report Analyzer</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-heart-pulse"></i> Echo Report Analyzer
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('dashboard') }}">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" 
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> {{ current_user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="{{ url_for('dashboard') }}">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('logout') }}">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <h1 class="display-5">
+                    <i class="bi bi-speedometer2 text-primary"></i>
+                    Welcome, {{ user.full_name or user.username }}!
+                </h1>
+                <p class="lead text-muted">Manage your account and analyze echo reports</p>
+            </div>
+        </div>
+
+        <!-- Alert Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Quick Stats Row -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="card shadow text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-calendar-check text-primary" style="font-size: 2.5rem;"></i>
+                        <h6 class="mt-2 mb-0">Member Since</h6>
+                        <p class="text-muted small mb-0">{{ user.created_at.strftime('%b %d, %Y') if user.created_at else 'Unknown' }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card shadow text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-clock-history text-success" style="font-size: 2.5rem;"></i>
+                        <h6 class="mt-2 mb-0">Last Login</h6>
+                        <p class="text-muted small mb-0">{{ user.last_login.strftime('%b %d, %I:%M %p') if user.last_login else 'First time' }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card shadow text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-shield-check text-info" style="font-size: 2.5rem;"></i>
+                        <h6 class="mt-2 mb-0">Account Status</h6>
+                        <p class="text-success small mb-0"><i class="bi bi-check-circle-fill"></i> Active</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card shadow text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-person-badge text-warning" style="font-size: 2.5rem;"></i>
+                        <h6 class="mt-2 mb-0">User Type</h6>
+                        <p class="text-muted small mb-0">Standard User</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="row mb-4">
+            <!-- Quick Actions -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow">
+                    <div class="card-body text-center">
+                        <i class="bi bi-file-text text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Analyze Report</h5>
+                        <p class="card-text">Upload or paste an echo report for analysis</p>
+                        <a href="{{ url_for('index') }}#home" class="btn btn-primary mb-2">
+                            <i class="bi bi-search"></i> Start Analysis
+                        </a>
+                        <div class="mt-2">
+                            <small class="text-muted d-block mb-2">Or try a sample:</small>
+                            <div class="btn-group-vertical w-100" role="group">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadSampleAndAnalyze(1)">
+                                    Normal Report
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadSampleAndAnalyze(2)">
+                                    Reduced EF
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadSampleAndAnalyze(3)">
+                                    Valve Disease
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Info -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="bi bi-person-badge text-info"></i> Account Information
+                        </h5>
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-2">
+                                <strong><i class="bi bi-person"></i> Name:</strong><br>
+                                {{ user.full_name or 'Not provided' }}
+                            </li>
+                            <li class="mb-2">
+                                <strong><i class="bi bi-at"></i> Username:</strong><br>
+                                {{ user.username }}
+                            </li>
+                            <li class="mb-2">
+                                <strong><i class="bi bi-envelope"></i> Email:</strong><br>
+                                {{ user.email }}
+                            </li>
+                            <li class="mb-2">
+                                <strong><i class="bi bi-calendar"></i> Member Since:</strong><br>
+                                {{ user.created_at.strftime('%B %d, %Y') if user.created_at else 'Unknown' }}
+                            </li>
+                            {% if user.last_login %}
+                            <li class="mb-2">
+                                <strong><i class="bi bi-clock"></i> Last Login:</strong><br>
+                                {{ user.last_login.strftime('%B %d, %Y at %I:%M %p') }}
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="bi bi-link-45deg text-success"></i> Quick Links
+                        </h5>
+                        <div class="d-grid gap-2 mt-3">
+                            <a href="{{ url_for('index') }}#home" class="btn btn-outline-primary">
+                                <i class="bi bi-house"></i> Home
+                            </a>
+                            <a href="{{ url_for('index') }}#about" class="btn btn-outline-info">
+                                <i class="bi bi-info-circle"></i> About
+                            </a>
+                            <a href="{{ url_for('health') }}" class="btn btn-outline-success" target="_blank">
+                                <i class="bi bi-heart-pulse"></i> System Health
+                            </a>
+                            <button type="button" class="btn btn-outline-warning" onclick="showSettings()">
+                                <i class="bi bi-gear"></i> Settings
+                            </button>
+                            <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Overview -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-lightbulb"></i> What You Can Do
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <div class="text-center">
+                                    <i class="bi bi-percent text-primary" style="font-size: 2rem;"></i>
+                                    <h6 class="mt-2">Ejection Fraction</h6>
+                                    <p class="small text-muted">Extract and analyze EF values</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="text-center">
+                                    <i class="bi bi-heart text-danger" style="font-size: 2rem;"></i>
+                                    <h6 class="mt-2">Chamber Sizes</h6>
+                                    <p class="small text-muted">Measure LA, RA, RV dimensions</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="text-center">
+                                    <i class="bi bi-valve text-success" style="font-size: 2rem;"></i>
+                                    <h6 class="mt-2">Valve Analysis</h6>
+                                    <p class="small text-muted">Assess valve conditions</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="text-center">
+                                    <i class="bi bi-activity text-info" style="font-size: 2rem;"></i>
+                                    <h6 class="mt-2">PA Pressure</h6>
+                                    <p class="small text-muted">Detect pulmonary artery pressure</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info mt-3">
+                            <i class="bi bi-info-circle"></i>
+                            <strong>Note:</strong> This tool is for educational purposes only. Always consult with qualified healthcare professionals for medical decisions.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="text-muted mb-2">
+                <i class="bi bi-heart-pulse"></i> 
+                <strong>Echo Report Analyzer</strong> - Educational Medical Text Analysis Tool
+            </p>
+            <p class="text-muted small mb-0">
+                &copy; 2025 Echo Report Analyzer. Built with <i class="bi bi-heart-fill text-danger"></i> for medical education.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Settings Modal -->
+    <div class="modal fade" id="settingsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-gear"></i> Account Settings
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h6><i class="bi bi-person text-primary"></i> Profile Information</h6>
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <p class="mb-2"><strong>Full Name:</strong> {{ user.full_name or 'Not provided' }}</p>
+                                    <p class="mb-2"><strong>Username:</strong> {{ user.username }}</p>
+                                    <p class="mb-0"><strong>Email:</strong> {{ user.email }}</p>
+                                </div>
+                            </div>
+                            <div class="alert alert-info mt-3 small">
+                                <i class="bi bi-info-circle"></i> Profile editing coming soon!
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6><i class="bi bi-shield-lock text-success"></i> Security</h6>
+                            <div class="list-group">
+                                <a href="#" class="list-group-item list-group-item-action disabled">
+                                    <i class="bi bi-key"></i> Change Password
+                                    <span class="badge bg-secondary float-end">Coming Soon</span>
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action disabled">
+                                    <i class="bi bi-envelope-check"></i> Update Email
+                                    <span class="badge bg-secondary float-end">Coming Soon</span>
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action disabled">
+                                    <i class="bi bi-shield-check"></i> Two-Factor Auth
+                                    <span class="badge bg-secondary float-end">Coming Soon</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <h6><i class="bi bi-sliders text-warning"></i> Preferences</h6>
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <div class="form-check form-switch mb-2">
+                                        <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                        <label class="form-check-label" for="emailNotifications">
+                                            Email Notifications (Coming Soon)
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-switch mb-2">
+                                        <input class="form-check-input" type="checkbox" id="saveHistory" checked>
+                                        <label class="form-check-label" for="saveHistory">
+                                            Save Analysis History (Coming Soon)
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="darkMode">
+                                        <label class="form-check-label" for="darkMode">
+                                            Dark Mode (Coming Soon)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" disabled>
+                        <i class="bi bi-save"></i> Save Changes (Coming Soon)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Dashboard JavaScript -->
+    <script>
+        // Show settings modal
+        function showSettings() {
+            const settingsModal = new bootstrap.Modal(document.getElementById('settingsModal'));
+            settingsModal.show();
+        }
+        
+        // Load sample and redirect to analyzer
+        function loadSampleAndAnalyze(sampleId) {
+            // Store sample ID in session storage
+            sessionStorage.setItem('loadSample', sampleId);
+            // Redirect to home page
+            window.location.href = "{{ url_for('index') }}#home";
+        }
+        
+        // Show welcome animation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fade in cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+            
+            // Add hover effects
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '';
+                });
+            });
+        });
+        
+        // Greeting based on time of day
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            const greetingElement = document.querySelector('.display-5');
+            if (greetingElement) {
+                let greeting = 'Welcome';
+                if (hour < 12) greeting = 'Good Morning';
+                else if (hour < 18) greeting = 'Good Afternoon';
+                else greeting = 'Good Evening';
+                
+                const currentText = greetingElement.innerHTML;
+                const newText = currentText.replace('Welcome', greeting);
+                greetingElement.innerHTML = newText;
+            }
+        }
+        
+        updateGreeting();
+    </script>
+</body>
+</html>

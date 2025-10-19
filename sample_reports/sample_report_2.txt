@@ -1,0 +1,52 @@
+ECHOCARDIOGRAM REPORT
+Patient ID: 23456
+Date: October 16, 2025
+
+CLINICAL INDICATION:
+Shortness of breath, evaluate for heart failure
+
+FINDINGS:
+
+LEFT VENTRICLE:
+Left ventricle is mildly dilated.
+Reduced systolic function noted.
+Ejection fraction estimated at 40%.
+LVIDd: 5.8 cm (mildly enlarged)
+LVIDs: 4.5 cm (enlarged)
+Diffuse hypokinesis of left ventricular walls.
+Inferior wall shows moderate hypokinesis.
+
+LEFT ATRIUM:
+Left atrium is mildly dilated at 4.3 cm.
+
+RIGHT HEART:
+Right atrium is normal in size at 3.8 cm.
+Right ventricle is normal in size with good function.
+
+VALVES:
+Mitral valve shows mild regurgitation.
+Aortic valve is trileaflet with trace regurgitation.
+Tricuspid valve shows trace regurgitation.
+Pulmonary valve appears normal.
+
+PERICARDIUM:
+No pericardial effusion.
+
+PULMONARY ARTERY PRESSURE:
+Estimated PA systolic pressure: 42 mmHg (mildly elevated)
+
+DOPPLER:
+Mitral inflow pattern suggests grade 1 diastolic dysfunction.
+
+IMPRESSION:
+1. Reduced left ventricular systolic function with ejection fraction of 40%.
+2. Left ventricular dilation.
+3. Diffuse hypokinesis with regional wall motion abnormality (inferior wall).
+4. Mild left atrial enlargement.
+5. Mild mitral regurgitation.
+6. Mildly elevated pulmonary artery pressure.
+7. Grade 1 diastolic dysfunction.
+
+SUMMARY:
+Findings consistent with dilated cardiomyopathy with reduced ejection fraction.
+Clinical correlation recommended.

@@ -1,0 +1,60 @@
+ECHOCARDIOGRAM REPORT
+Patient ID: 45678
+Date: October 18, 2025
+
+CLINICAL INDICATION:
+Hypertension, evaluate for cardiac remodeling
+
+FINDINGS:
+
+LEFT VENTRICLE:
+Left ventricle shows concentric hypertrophy.
+Systolic function is preserved.
+Ejection fraction estimated at 58%.
+LVIDd: 5.5 cm (mildly dilated)
+LVIDs: 3.6 cm (normal)
+Wall thickness increased (septal wall: 1.3 cm, posterior wall: 1.2 cm).
+No regional wall motion abnormalities.
+
+LEFT ATRIUM:
+Left atrium is moderately dilated at 4.8 cm.
+
+RIGHT HEART:
+Right atrium is mildly dilated at 4.7 cm.
+Right ventricle is normal in size at 2.6 cm.
+
+VALVES:
+Mitral valve shows mild regurgitation.
+Aortic valve shows sclerosis without significant stenosis.
+Trace aortic regurgitation.
+Tricuspid valve appears normal.
+Pulmonary valve appears normal.
+
+PERICARDIUM:
+Small pericardial effusion noted (estimated 100ml).
+
+PULMONARY ARTERY PRESSURE:
+Estimated PA systolic pressure: 38 mmHg (borderline elevated)
+
+DOPPLER:
+Mitral inflow pattern suggests grade 2 diastolic dysfunction.
+E/A ratio: 0.7 (abnormal)
+
+IMPRESSION:
+1. Preserved left ventricular systolic function with EF 58%.
+2. Concentric left ventricular hypertrophy secondary to hypertension.
+3. Moderate left atrial enlargement.
+4. Mild right atrial enlargement.
+5. Mild mitral regurgitation.
+6. Aortic valve sclerosis with trace regurgitation.
+7. Small pericardial effusion.
+8. Borderline elevated pulmonary artery pressure.
+9. Grade 2 diastolic dysfunction.
+
+RECOMMENDATION:
+Continue antihypertensive therapy.
+Follow-up echocardiogram in 12 months to assess progression.
+
+SUMMARY:
+Hypertensive heart disease with left ventricular hypertrophy and diastolic dysfunction.
+Biatrial enlargement noted.

@@ -1,0 +1,46 @@
+ECHOCARDIOGRAM REPORT
+Patient ID: 12345
+Date: October 15, 2025
+
+CLINICAL INDICATION:
+Routine cardiac evaluation
+
+FINDINGS:
+
+LEFT VENTRICLE:
+Left ventricle is normal in size with good systolic function.
+Ejection fraction estimated at 60%.
+LVIDd: 4.8 cm (normal)
+LVIDs: 3.0 cm (normal)
+Wall thickness is normal.
+No regional wall motion abnormalities.
+
+LEFT ATRIUM:
+Left atrium is normal in size at 3.5 cm.
+
+RIGHT HEART:
+Right atrium is normal in size.
+Right ventricle is normal in size and function.
+
+VALVES:
+Mitral valve shows normal structure and function.
+Aortic valve is trileaflet with normal function.
+Tricuspid valve appears normal.
+Pulmonary valve appears normal.
+No significant valvular regurgitation or stenosis.
+
+PERICARDIUM:
+No pericardial effusion.
+
+PULMONARY ARTERY PRESSURE:
+Estimated PA systolic pressure: 28 mmHg (normal)
+
+IMPRESSION:
+1. Normal left ventricular size and systolic function with ejection fraction of 60%.
+2. Normal cardiac chamber sizes.
+3. Normal valve function.
+4. No pericardial effusion.
+5. Normal pulmonary artery pressure.
+
+SUMMARY:
+Normal echocardiogram study.

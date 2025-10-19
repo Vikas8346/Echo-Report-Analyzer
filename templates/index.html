@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo Report Analyzer</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-heart-pulse"></i> Echo Report Analyzer
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('dashboard') }}">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" 
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> {{ current_user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="{{ url_for('dashboard') }}">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('logout') }}">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-light text-primary ms-2" href="{{ url_for('signup') }}">
+                            <i class="bi bi-person-plus"></i> Sign Up
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <!-- Home Section -->
+        <section id="home">
+            <!-- Header -->
+            <div class="row mb-4">
+                <div class="col-md-12 text-center">
+                    <h1 class="display-4">
+                        <i class="bi bi-heart-pulse-fill text-danger"></i>
+                        Echocardiogram Report Analyzer
+                    </h1>
+                    <p class="lead text-muted">
+                        Extract and analyze key cardiac measurements from echocardiogram reports
+                    </p>
+                    <div class="alert alert-info mt-3" role="alert">
+                        <i class="bi bi-info-circle-fill"></i>
+                        <strong>Educational Tool:</strong> This tool is for educational purposes only. Always consult with qualified healthcare professionals.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alert Container -->
+            <div id="alertContainer"></div>
+
+        <!-- Input Section -->
+        <div class="row mb-5">
+            <div class="col-md-12">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-file-text"></i> Upload Report
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Tab Navigation -->
+                        <ul class="nav nav-tabs mb-3" id="inputTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="text-tab" data-bs-toggle="tab" 
+                                        data-bs-target="#text-input" type="button" role="tab">
+                                    <i class="bi bi-keyboard"></i> Paste Text
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="file-tab" data-bs-toggle="tab" 
+                                        data-bs-target="#file-input" type="button" role="tab">
+                                    <i class="bi bi-cloud-upload"></i> Upload File
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content" id="inputTabContent">
+                            <!-- Text Input Tab -->
+                            <div class="tab-pane fade show active" id="text-input" role="tabpanel">
+                                <form id="textForm">
+                                    <div class="mb-3">
+                                        <label for="reportText" class="form-label">Echo Report Text</label>
+                                        <textarea class="form-control" id="reportText" name="report_text" 
+                                                  rows="12" placeholder="Paste your echocardiogram report here..."></textarea>
+                                        <div class="form-text">
+                                            Paste the complete echo report text including measurements and findings.
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="bi bi-search"></i> Analyze Report
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- File Upload Tab -->
+                            <div class="tab-pane fade" id="file-input" role="tabpanel">
+                                <form id="fileForm">
+                                    <div class="mb-3">
+                                        <label for="fileUpload" class="form-label">Upload Report File</label>
+                                        <input class="form-control" type="file" id="fileUpload" name="file" 
+                                               accept=".txt,.pdf,.docx">
+                                        <div class="form-text">
+                                            Supported formats: TXT, PDF, DOCX (max 16MB)
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="bi bi-search"></i> Analyze File
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Sample Reports -->
+                        <div class="mt-4">
+                            <h6 class="text-muted">Try Sample Reports:</h6>
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="loadSample(1)">
+                                    Normal
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="loadSample(2)">
+                                    Reduced EF
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="loadSample(3)">
+                                    Valve Disease
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="loadSample(4)">
+                                    Dilated Chambers
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="loadSample(5)">
+                                    Multiple Issues
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="text-center mb-4" style="display: none;">
+            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Analyzing report...</p>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" style="display: none;">
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <h3 class="text-center">
+                        <i class="bi bi-clipboard-data"></i> Analysis Results
+                    </h3>
+                    <hr>
+                </div>
+            </div>
+
+            <!-- Key Metrics Row 1 -->
+            <div class="row mb-3">
+                <!-- Ejection Fraction -->
+                <div class="col-md-4 mb-3">
+                    <div class="card result-card h-100" id="efCard">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-activity"></i> Ejection Fraction (EF)
+                            </h5>
+                            <div class="metric-value" id="efValue">--</div>
+                            <div class="metric-status" id="efStatus"></div>
+                            <small class="text-muted">Normal: 55-70%</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Left Atrium -->
+                <div class="col-md-4 mb-3">
+                    <div class="card result-card h-100" id="laCard">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-heart"></i> Left Atrium (LA)
+                            </h5>
+                            <div class="metric-value" id="laValue">--</div>
+                            <div class="metric-status" id="laStatus"></div>
+                            <small class="text-muted">Normal: 2.7-4.0 cm</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PA Pressure -->
+                <div class="col-md-4 mb-3">
+                    <div class="card result-card h-100" id="paCard">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-lungs"></i> PA Pressure
+                            </h5>
+                            <div class="metric-value" id="paValue">--</div>
+                            <div class="metric-status" id="paStatus"></div>
+                            <small class="text-muted">Normal: &lt;35 mmHg</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Valves Section -->
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0"><i class="bi bi-arrows-collapse"></i> Valve Assessment</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row" id="valvesContent">
+                                <!-- Valves will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Details -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0"><i class="bi bi-rulers"></i> LV Dimensions</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-sm">
+                                <tbody id="lvDimensionsTable">
+                                    <!-- Content populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Other Chambers</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-sm">
+                                <tbody id="chambersTable">
+                                    <!-- Content populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wall Motion and Effusion -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-warning">
+                            <h5 class="mb-0"><i class="bi bi-graph-up"></i> Wall Motion</h5>
+                        </div>
+                        <div class="card-body" id="wallMotionContent">
+                            <!-- Content populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-warning">
+                            <h5 class="mb-0"><i class="bi bi-droplet"></i> Pericardial Effusion</h5>
+                        </div>
+                        <div class="card-body" id="effusionContent">
+                            <!-- Content populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="row mb-3" id="summaryRow" style="display: none;">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="bi bi-list-check"></i> Key Findings</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul id="summaryList" class="mb-0">
+                                <!-- Summary populated by JavaScript -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="row mb-4">
+                <div class="col-md-12 text-center">
+                    <button class="btn btn-success" onclick="window.print()">
+                        <i class="bi bi-printer"></i> Print Report
+                    </button>
+                    <button class="btn btn-primary" onclick="location.reload()">
+                        <i class="bi bi-arrow-clockwise"></i> Analyze Another
+                    </button>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="mt-5 pt-5">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-info text-white">
+                            <h3 class="mb-0">
+                                <i class="bi bi-info-circle"></i> About This Tool
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5><i class="bi bi-bullseye text-primary"></i> What is This?</h5>
+                                    <p>
+                                        The Echocardiogram Report Analyzer is an intelligent tool designed to extract and structure key cardiac measurements from echocardiogram reports. It uses advanced text processing to identify critical values and present them in an organized, easy-to-read format.
+                                    </p>
+                                    
+                                    <h5 class="mt-4"><i class="bi bi-check-circle text-success"></i> Features</h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="bi bi-check2 text-success"></i> Extract Ejection Fraction (EF)</li>
+                                        <li><i class="bi bi-check2 text-success"></i> Identify Chamber Sizes (LA, RA, RV)</li>
+                                        <li><i class="bi bi-check2 text-success"></i> Measure LV Dimensions (LVIDd, LVIDs)</li>
+                                        <li><i class="bi bi-check2 text-success"></i> Analyze Valve Conditions (MR, AR, TR, PR)</li>
+                                        <li><i class="bi bi-check2 text-success"></i> Detect PA Pressure</li>
+                                        <li><i class="bi bi-check2 text-success"></i> Identify Wall Motion Abnormalities</li>
+                                        <li><i class="bi bi-check2 text-success"></i> Detect Pericardial Effusion</li>
+                                        <li><i class="bi bi-check2 text-success"></i> Support for TXT, PDF, and DOCX files</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <h5><i class="bi bi-gear text-primary"></i> How to Use</h5>
+                                    <ol>
+                                        <li><strong>Choose Input Method:</strong> Either paste text directly or upload a file</li>
+                                        <li><strong>Enter Report:</strong> Paste your echo report or upload a document</li>
+                                        <li><strong>Analyze:</strong> Click the "Analyze Report" button</li>
+                                        <li><strong>Review Results:</strong> View extracted measurements organized by category</li>
+                                        <li><strong>Try Samples:</strong> Use pre-loaded sample reports to see how it works</li>
+                                    </ol>
+                                    
+                                    <h5 class="mt-4"><i class="bi bi-shield-check text-warning"></i> Important Notice</h5>
+                                    <div class="alert alert-warning" role="alert">
+                                        <strong><i class="bi bi-exclamation-triangle"></i> Medical Disclaimer:</strong>
+                                        <ul class="mb-0 mt-2">
+                                            <li>This tool is for <strong>educational purposes only</strong></li>
+                                            <li>Not intended for clinical diagnosis or treatment decisions</li>
+                                            <li>Always consult qualified healthcare professionals</li>
+                                            <li>Results should be verified by medical experts</li>
+                                            <li>No medical advice is provided by this tool</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <h5 class="mt-3"><i class="bi bi-github text-dark"></i> Technology</h5>
+                                    <p class="small text-muted">
+                                        Built with Python, Flask, Bootstrap 5, and advanced regex patterns for medical text extraction.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-12">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6><i class="bi bi-lightbulb text-warning"></i> Tips for Best Results</h6>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <small>
+                                                        <strong>Complete Reports:</strong> Include the full echo report text for comprehensive analysis
+                                                    </small>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <small>
+                                                        <strong>Clear Text:</strong> Ensure text is readable and not corrupted when copying
+                                                    </small>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <small>
+                                                        <strong>Supported Formats:</strong> Use TXT for best results, PDF and DOCX are also supported
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="text-muted mb-2">
+                <i class="bi bi-heart-pulse"></i> 
+                <strong>Echo Report Analyzer</strong> - Educational Medical Text Analysis Tool
+            </p>
+            <p class="text-muted small mb-0">
+                <i class="bi bi-info-circle"></i> 
+                This tool is for educational purposes only. Always consult with qualified healthcare professionals.
+            </p>
+            <p class="text-muted small mt-2">
+                &copy; 2025 Echo Report Analyzer. Built with <i class="bi bi-heart-fill text-danger"></i> for medical education.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

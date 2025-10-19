@@ -1,0 +1,77 @@
+ECHOCARDIOGRAM REPORT
+Patient ID: 56789
+Date: October 19, 2025
+
+CLINICAL INDICATION:
+Chest pain, rule out cardiac abnormalities
+
+FINDINGS:
+
+LEFT VENTRICLE:
+Left ventricle is severely dilated.
+Severely reduced systolic function.
+Ejection fraction estimated at 25%.
+LVIDd: 6.5 cm (severely dilated)
+LVIDs: 5.8 cm (severely dilated)
+Global hypokinesis with akinesis of the anterior and anteroseptal walls.
+Apical thrombus suspected.
+
+LEFT ATRIUM:
+Left atrium is severely dilated at 5.5 cm.
+
+RIGHT HEART:
+Right atrium is moderately dilated at 5.0 cm.
+Right ventricle is mildly dilated at 3.2 cm with reduced function.
+
+VALVES:
+Mitral valve shows moderate to severe regurgitation.
+Functional mitral regurgitation secondary to annular dilation.
+Aortic valve shows mild regurgitation.
+Tricuspid valve shows severe regurgitation.
+TR jet velocity: 3.8 m/s.
+Pulmonary valve appears normal.
+
+PERICARDIUM:
+Moderate pericardial effusion noted (estimated 200-300ml).
+No tamponade physiology.
+
+PULMONARY ARTERY PRESSURE:
+Estimated PA systolic pressure: 68 mmHg (severely elevated)
+
+DOPPLER:
+Severe mitral regurgitation confirmed.
+Severe tricuspid regurgitation with elevated TR velocity.
+Restrictive filling pattern suggesting elevated filling pressures.
+
+ADDITIONAL FINDINGS:
+Spontaneous echo contrast in left atrium.
+Inferior vena cava is dilated (2.5 cm) with minimal respiratory variation.
+
+IMPRESSION:
+1. Severely reduced left ventricular systolic function with EF 25%.
+2. Severe biventricular dilation.
+3. Regional wall motion abnormalities with anterior and anteroseptal wall akinesis.
+4. Suspected apical thrombus - recommend TEE for confirmation.
+5. Severe biatrial enlargement.
+6. Moderate to severe mitral regurgitation (functional).
+7. Severe tricuspid regurgitation.
+8. Severely elevated pulmonary artery pressure (68 mmHg).
+9. Moderate pericardial effusion without tamponade.
+10. Findings suggest elevated right atrial pressure.
+
+RECOMMENDATIONS:
+1. Urgent cardiology consultation.
+2. Consider heart failure therapy optimization.
+3. Anticoagulation therapy if thrombus confirmed.
+4. Transesophageal echocardiogram to evaluate for thrombus.
+5. Consider advanced heart failure therapies.
+
+SUMMARY:
+Severe cardiomyopathy with multiple complications including:
+- Severely reduced biventricular function
+- Severe pulmonary hypertension
+- Significant valvular regurgitation
+- Pericardial effusion
+- Possible LV thrombus
+
+This represents advanced heart disease requiring immediate medical attention.
